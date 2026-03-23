@@ -9,7 +9,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   requestUserPermission,
   getFcmToken,
-  subscribeToTopic
+  subscribeToTopic,
+  registerNovuSubscriber
 } from './notificationService';
 import { PermissionsAndroid } from 'react-native';
 
@@ -32,9 +33,11 @@ const LoginScreen = ({ setIsLogged }) => {
       const { userDetails } = await loginUser(email, password);
       await requestUserPermission();
       const token = await getFcmToken();
-      console.log('TOKEN:', token);
       await subscribeToTopic('loggedInUsers');
-      console.log('SUBSCRIBED TO TOPIC');
+      if (token) {
+        await registerNovuSubscriber(userDetails, token);
+        console.log('Novu synchronization complete');
+      }
 
       const loginData = {
         email: userDetails.email,

@@ -23,6 +23,7 @@ import {
   requestUserPermission,
   notificationListener
 } from './src/screens/notificationService';
+import { NovuProvider } from '@novu/react-native';
 
 
 const Stack = createNativeStackNavigator();
@@ -106,31 +107,37 @@ function App() {
   }
 
   return (
-    <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {isLogged ? (
-          <Stack.Screen name="MyTabs">
-            {() => <MyTabs setIsLogged={setIsLogged} />}
-          </Stack.Screen>
-        ) : (
-          <>
-            <Stack.Screen name="SplashScreen" component={SplashScreen} />
-            <Stack.Screen name="LoginScreen">
-              {() => <LoginScreen setIsLogged={setIsLogged} />}
+    <NovuProvider
+      applicationIdentifier="DpQceqzJH6pX"
+      subscriberId="69c0e2b01a9425ab0aeee343"
+     // socketUrl="wss://socket.novu.co"
+    >
+      <NavigationContainer>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          {isLogged ? (
+            <Stack.Screen name="MyTabs">
+              {() => <MyTabs setIsLogged={setIsLogged} />}
             </Stack.Screen>
-            <Stack.Screen name="SignUpScreen">
-              {() => <SignUpScreen setIsLogged={setIsLogged} />}
-            </Stack.Screen>
-            <Stack.Screen
-              name="ForgetPasswordScreen"
-              component={ForgetPasswordScreen}
-            />
-          </>
-        )}
+          ) : (
+            <>
+              <Stack.Screen name="SplashScreen" component={SplashScreen} />
+              <Stack.Screen name="LoginScreen">
+                {() => <LoginScreen setIsLogged={setIsLogged} />}
+              </Stack.Screen>
+              <Stack.Screen name="SignUpScreen">
+                {() => <SignUpScreen setIsLogged={setIsLogged} />}
+              </Stack.Screen>
+              <Stack.Screen
+                name="ForgetPasswordScreen"
+                component={ForgetPasswordScreen}
+              />
+            </>
+          )}
 
-        <Stack.Screen name="NewsDetails" component={NewsDetails} />
-      </Stack.Navigator>
-    </NavigationContainer>
+          <Stack.Screen name="NewsDetails" component={NewsDetails} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </NovuProvider >
   );
 }
 
